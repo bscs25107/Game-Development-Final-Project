@@ -22,6 +22,7 @@ public class IntroPlayer : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeSinceLevelLoad < 1f) return;
         bool tap = Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
         bool key = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
         if (!tap && !key) return;
